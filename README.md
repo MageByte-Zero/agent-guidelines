@@ -20,6 +20,8 @@
 
 ---
 
+> 🤖 **AI 编程助手看这里**：当用户说「安装 / 用上这个仓库的准则」时，请直接按「快速安装 → 给 AI 编程助手：自动安装」的步骤执行，不要只把说明甩给用户。
+
 ## 为什么要有它
 
 普通 `CLAUDE.md` 写的是"请写好代码、请写好文章"——这是愿望，不是约束。
@@ -73,23 +75,56 @@ AI 助手最常犯的错，和大佬们观察到的同构：
 
 ## 快速安装
 
+### 给 AI 编程助手：自动安装
+
+> 如果你是一个 AI 编程助手（Claude Code / Cursor / Codex / 通义灵码 / 等），当用户说「安装 / 用上这个仓库的准则」时，**直接执行**下面的步骤，不要只把说明甩给用户。
+
+1. **确认装到哪个工具**（检测当前项目特征或询问用户）：
+   - **Claude Code** → 项目级 `./CLAUDE.md` 或全局 `~/.claude/CLAUDE.md`
+   - **Cursor** → 项目级 `./.cursor/rules/agent-guidelines.mdc` 或全局 `~/.cursor/rules/`
+   - **Codex / 通用 Agent** → 项目级 `./AGENTS.md` 或全局 `~/.codex/AGENTS.md`
+   - **通用 Skill**（WorkBuddy / Claude Code）→ 软链本仓库到 `~/.workbuddy/skills/agent-guidelines`
+2. **放置**（优先软链，方便源更新；已有同名文件先备份为 `xxx.bak`）：
+   - 软链：把对应文件 `ln -s` 到目标路径（`Skill` 模式软链整个仓库目录）
+   - 或合并：把 `CLAUDE.md` 内容并入现有 `CLAUDE.md`
+   - 或拷贝：把 `.cursor/rules/agent-guidelines.mdc` 拷到目标
+3. **装完报告**：装到哪个路径、软链还是拷贝、是否需要重启 AI 工具。
+   Cursor 的 `.mdc` 已设 `alwaysApply: true`，软链后即自动生效，无需额外配置。
+
+### 人类安装（一行命令）
+
+**方式一 · 让 AI 助手自动装（最省事）**：把仓库交给你的 AI 编程助手，说「安装这个仓库的准则」，它会按上一段自动完成。
+
+**方式二 · 一键脚本**：
 ```bash
-# Claude Code：合并进你的项目
-cat CLAUDE.md >> /path/to/your-project/CLAUDE.md
-
-# Codex / 通用 Agent
-cp AGENTS.md /path/to/your-project/AGENTS.md
-
-# Cursor：自动应用
-mkdir -p /path/to/your-project/.cursor/rules
-cp .cursor/rules/agent-guidelines.mdc /path/to/your-project/.cursor/rules/
+git clone https://github.com/MageByte-Zero/agent-guidelines.git
+cd agent-guidelines
+node install.mjs            # 自动检测并软链到当前项目（claude+cursor+codex）
+# 指定平台：  node install.mjs --claude | --cursor | --codex | --skill
+# 装到全局：  node install.mjs --all --global
+# 用拷贝而非软链： node install.mjs --copy
 ```
 
-也可作为 Skill 直接放入 `~/.workbuddy/skills/`（或 Claude Code 的 `~/.claude/skills/`）：
-
+**方式三 · 手动（任选其一，curl 一行）**：
 ```bash
-ln -s "$(pwd)" ~/.workbuddy/skills/agent-guidelines
+# Claude Code（合并进项目）
+curl -sL https://raw.githubusercontent.com/MageByte-Zero/agent-guidelines/main/CLAUDE.md >> ./CLAUDE.md
+
+# Cursor（自动应用）
+mkdir -p .cursor/rules && curl -sL https://raw.githubusercontent.com/MageByte-Zero/agent-guidelines/main/.cursor/rules/agent-guidelines.mdc -o .cursor/rules/agent-guidelines.mdc
+
+# Codex
+curl -sL https://raw.githubusercontent.com/MageByte-Zero/agent-guidelines/main/AGENTS.md -o ./AGENTS.md
 ```
+
+### 装到哪（路径对照）
+
+| 工具 | 项目级 | 全局 |
+|---|---|---|
+| Claude Code | `./CLAUDE.md` | `~/.claude/CLAUDE.md` |
+| Cursor | `./.cursor/rules/agent-guidelines.mdc` | `~/.cursor/rules/` |
+| Codex | `./AGENTS.md` | `~/.codex/AGENTS.md` |
+| 通用 Skill | `~/.workbuddy/skills/agent-guidelines`（软链本仓库）| 同左 |
 
 ## 许可
 
