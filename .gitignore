@@ -1,0 +1,12 @@
+# macOS system files
+.DS_Store
+
+# Editor / IDE
+.idea/
+.vscode/
+*.swp
+
+# Don't commit lockfiles irrelevant to this markdown-only skill
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
